@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+<title>森の単語帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tango.css" />
+</head>
+<body data-page="lesson">
+<div class="wrap">
+
+  <a class="back-link" href="index.html">← 森の単語帳のトップへ</a>
+
+  <header class="hero">
+    <span class="hero-badge" id="heroBadge">森の単語帳</span>
+    <h1 id="heroTitle">英単語フラッシュカード</h1>
+    <p class="hero-sub" id="heroSub"></p>
+    <p class="sec-note" id="lessonNote"></p>
+    <div class="hero-howto">
+      <b>使い方：</b> カードをタップすると裏返って、意味と本文の例文が出るよ。表の 🔊 で単語の発音、裏の「🔊 例文を聞く」で英文まるごと聞けるよ。聞いてから声に出して真似してみよう。覚えたら下の「覚えた」ボタンを押そう。カードは6枚ずつ出てくるよ。6枚ぜんぶ「覚えた」になったら、次の6枚へ進もう。記録はこの端末に残るよ。
+    </div>
+  </header>
+
+  <div class="controls" aria-label="学習コントロール">
+    <div class="progress-row">
+      <div class="progress-num"><span id="doneCount">0</span> <small>/ <span id="totalNum">0</span> 覚えた</small></div>
+      <div class="progress-track" role="progressbar" aria-label="覚えた割合" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-msg" id="progressMsg">まずは1枚めくってみよう！</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="shuffleBtn" type="button">🔀 シャッフル</button>
+      <button class="btn" id="allFrontBtn" type="button">すべて表にする</button>
+      <button class="btn" id="allBackBtn" type="button">すべて裏にする</button>
+      <button class="btn warn" id="resetBtn" type="button">覚えたをリセット</button>
+    </div>
+    <p class="voice-info">🔊 音声：AIの自然な声（アメリカ英語・Ava）</p>
+    <div class="finish-banner" id="finishBanner"></div>
+  </div>
+
+  <div class="set-bar" id="setTop">
+    <div class="set-label" id="setLabel">セット</div>
+    <div class="set-pills" id="setPills" aria-label="セットを選ぶ"></div>
+  </div>
+
+  <main class="grid" id="grid" aria-label="単語カード"></main>
+
+  <div class="set-done" id="setDone" aria-live="polite"></div>
+
+  <nav class="set-nav" aria-label="セットの移動">
+    <button class="btn" type="button" id="prevSet">← 前の6枚</button>
+    <button class="btn primary" type="button" id="nextSet">次の6枚 →</button>
+  </nav>
+
+  <nav class="lesson-nav" id="lessonNav" aria-label="ほかの Lesson"></nav>
+
+  <footer>
+    <p>何周もめくって、声に出して覚えよう！</p>
+    <p><a class="back-link" href="index.html">← 森の単語帳のトップへ</a></p>
+  </footer>
+</div>
+<script src="words.js"></script>
+<script src="tango.js"></script>
+</body>
+</html>
