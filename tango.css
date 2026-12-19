@@ -259,6 +259,10 @@
     padding:3px 12px; border-radius:999px;
   }
   .fc.w-long .word{font-size:1.65rem;}
+  .fc.w-xlong .word{font-size:1.35rem;}
+  .fc.p-long .pron{flex-wrap:wrap; gap:6px;}
+  .fc.p-long .ipa{font-size:.85rem;}
+  .fc.p-long .kana{font-size:.82rem; padding:3px 8px;}
   .fc.p-compact .pron{flex-wrap:nowrap; gap:6px;}
   .fc.p-compact .ipa{font-size:.88rem;}
   .fc.p-compact .kana{font-size:.85rem; padding:3px 8px;}
@@ -357,6 +361,12 @@
     margin-top:34px;
   }
   @media (max-width:380px){ .lesson-list{grid-template-columns:1fr;} }
+  .group-head{
+    grid-column:1 / -1; margin:14px 0 -4px;
+    font-size:1.15rem; font-weight:900; color:var(--ink);
+    border-left:6px solid var(--line); padding-left:10px;
+  }
+  .group-head:first-child{margin-top:0;}
   .lesson-card{
     display:flex; flex-direction:column; gap:10px;
     background:var(--card);

@@ -17,6 +17,11 @@ function highlight(ex, word){
   }
   return e;
 }
+// Lesson の呼び名（英検などは name を使う）
+function lessonName(L){ return L.name || ("Lesson " + L.no); }
+// 音声で読む形（～ や A・B が入る語句は say を使う）
+function sayText(item){ return item.say || item.w.replace(/～/g, "").trim(); }
+
 function findLesson(id){
   for (var i=0;i<LESSONS.length;i++){ if (LESSONS[i].id === id) return i; }
   return -1;
@@ -122,14 +127,22 @@ function speak(text, rate, btn){
 // ================================================================
 function initIndex(){
   var list = document.getElementById("lessonList");
+  var lastGroup = null;
   LESSONS.forEach(function(L){
+    if (L.group && L.group !== lastGroup){
+      var h = document.createElement("h2");
+      h.className = "group-head";
+      h.textContent = L.group;
+      list.appendChild(h);
+    }
+    lastGroup = L.group;
     var total = L.words.length;
     var done = Math.min(loadLearned(L.id).length, total);
     var a = document.createElement("a");
     a.className = "lesson-card c-" + (L.color || "green");
     a.href = "lesson.html?l=" + encodeURIComponent(L.id);
     a.innerHTML =
-      '<div class="lc-head"><div class="sec-no"><small>LESSON</small><b>' + esc(L.no) + '</b></div>' +
+      '<div class="lc-head"><div class="sec-no"><small>' + esc(L.tag || "LESSON") + '</small><b>' + esc(L.no) + '</b></div>' +
       '<div class="lc-title">' + esc(L.title) + '</div></div>' +
       '<p class="lc-ja">' + esc(L.ja) + '</p>' +
       '<div class="lc-meta"><span class="pill">' + total + ' 語</span><span class="pill">6枚ずつ・' + Math.ceil(total / 6) + 'セット</span><span>' + esc(L.pages || "") + '</span></div>' +
@@ -152,36 +165,39 @@ function initLesson(){
   var learned = loadLearned(L.id);
 
   document.body.classList.add("c-" + (L.color || "green"));
-  document.title = "Lesson " + L.no + " " + L.title + " ― 森の単語帳";
-  document.getElementById("heroBadge").textContent = "森の単語帳 ・ LESSON " + L.no;
+  var NAME = lessonName(L);
+  document.title = NAME + " " + L.title + " ― 森の単語帳";
+  document.getElementById("heroBadge").textContent = "森の単語帳 ・ " + (L.name ? L.name : "LESSON " + L.no);
   document.getElementById("heroTitle").innerHTML = '<span class="en">' + esc(L.title) + '</span><br />英単語フラッシュカード';
   document.getElementById("heroSub").textContent = L.ja + "（" + (L.pages || "") + "）。全" + TOTAL + "語。発音記号の横にカタカナの読み方つきだよ。";
   document.getElementById("totalNum").textContent = TOTAL;
   document.getElementById("progressBar").setAttribute("aria-valuemax", TOTAL);
-  document.getElementById("finishBanner").textContent = "🎉 Lesson " + L.no + " の全" + TOTAL + "語コンプリート！ よくがんばったね。この調子でテストもばっちり！";
+  document.getElementById("finishBanner").textContent = "🎉 " + NAME + " の全" + TOTAL + "語コンプリート！ よくがんばったね。この調子でテストもばっちり！";
   var noteEl = document.getElementById("lessonNote");
   if (L.note){ noteEl.textContent = L.note; } else { noteEl.remove(); }
 
   // 前後の Lesson
   var prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
   var nav = document.getElementById("lessonNav");
-  if (prev) nav.insertAdjacentHTML("beforeend", '<a class="prev" href="lesson.html?l=' + encodeURIComponent(prev.id) + '">← Lesson ' + esc(prev.no) + '</a>');
-  if (next) nav.insertAdjacentHTML("beforeend", '<a class="next" href="lesson.html?l=' + encodeURIComponent(next.id) + '">Lesson ' + esc(next.no) + ' →</a>');
+  if (prev) nav.insertAdjacentHTML("beforeend", '<a class="prev" href="lesson.html?l=' + encodeURIComponent(prev.id) + '">← ' + esc(lessonName(prev)) + '</a>');
+  if (next) nav.insertAdjacentHTML("beforeend", '<a class="next" href="lesson.html?l=' + encodeURIComponent(next.id) + '">' + esc(lessonName(next)) + ' →</a>');
 
   function buildCard(item, num){
     var fc = document.createElement("div");
     fc.className = "fc";
-    if (item.w.length >= 12) fc.classList.add("w-long");
-    if (item.ipa.length + item.kana.length >= 27) fc.classList.add("p-compact");
-    var label = L.id + "-" + num;
+    if (item.w.length >= 20) fc.classList.add("w-xlong");
+    else if (item.w.length >= 12) fc.classList.add("w-long");
+    if (item.ipa.length + item.kana.length >= 40) fc.classList.add("p-long");
+    else if (item.ipa.length + item.kana.length >= 27) fc.classList.add("p-compact");
+    var label = (L.tag ? L.no : L.id) + "-" + num;
 
     var back = '<div class="face-top"><span class="card-no">' + label + '</span><span class="done-badge">✓ 覚えた</span></div>';
     back += '<div class="meaning">' + esc(item.m) + '</div>';
     if (item.ex){
-      back += '<div class="ex-label">本文の例文 ・ 🔊で聞けるよ</div>';
-      back += '<div class="ex-item"><p class="ex-en">' + highlight(item.ex, item.w) + '</p><div class="ex-actions"><button class="ex-speak-btn" type="button" aria-label="例文を音声で聞く">🔊 例文を聞く</button></div><p class="ex-ja">' + esc(item.ja) + '</p></div>';
+      back += '<div class="ex-label">' + (L.selfEx ? '例文' : '本文の例文') + ' ・ 🔊で聞けるよ</div>';
+      back += '<div class="ex-item"><p class="ex-en">' + highlight(item.ex, item.hl || item.w) + '</p><div class="ex-actions"><button class="ex-speak-btn" type="button" aria-label="例文を音声で聞く">🔊 例文を聞く</button></div><p class="ex-ja">' + esc(item.ja) + '</p></div>';
       if (item.ex2){
-        back += '<div class="ex-item"><p class="ex-en">' + highlight(item.ex2, item.w) + '</p><div class="ex-actions"><button class="ex-speak-btn" type="button" aria-label="例文を音声で聞く">🔊 例文を聞く</button></div><p class="ex-ja">' + esc(item.ja2) + '</p></div>';
+        back += '<div class="ex-item"><p class="ex-en">' + highlight(item.ex2, item.hl || item.w) + '</p><div class="ex-actions"><button class="ex-speak-btn" type="button" aria-label="例文を音声で聞く">🔊 例文を聞く</button></div><p class="ex-ja">' + esc(item.ja2) + '</p></div>';
       }
     } else if (item.note){
       back += '<div class="ex-note">' + esc(item.note) + '</div>';
@@ -213,7 +229,7 @@ function initLesson(){
     var speakBtn = fc.querySelector(".speak-btn");
     speakBtn.addEventListener("click", function(ev){
       ev.stopPropagation();
-      playClip(clipPath(L.id, num, "w"), item.w, 0.9, null);
+      playClip(clipPath(L.id, num, "w"), sayText(item), 0.9, null);
     });
     speakBtn.addEventListener("keydown", function(ev){ ev.stopPropagation(); });
 
@@ -234,12 +250,13 @@ function initLesson(){
       learnBtn.setAttribute("aria-pressed", on ? "true" : "false");
       learnBtn.querySelector(".box").textContent = on ? "✓" : "";
     }
-    if (learned.indexOf(item.w) >= 0) setLearned(true);
+    var KEY = item.key || item.w; // 同じ語が2回出るときは key で区別する
+    if (learned.indexOf(KEY) >= 0) setLearned(true);
     learnBtn.addEventListener("click", function(){
       var on = !fc.classList.contains("learned");
       setLearned(on);
-      var k = learned.indexOf(item.w);
-      if (on && k < 0) learned.push(item.w);
+      var k = learned.indexOf(KEY);
+      if (on && k < 0) learned.push(KEY);
       if (!on && k >= 0) learned.splice(k, 1);
       saveLearned(L.id, learned);
       updateProgress();
@@ -344,7 +361,7 @@ function initLesson(){
     grid.querySelectorAll(".fc").forEach(function(c){ c.classList.add("flipped"); });
   });
   document.getElementById("resetBtn").addEventListener("click", function(){
-    if (!confirm("Lesson " + L.no + " の「覚えた」をすべて消します。いいですか？")) return;
+    if (!confirm(NAME + " の「覚えた」をすべて消します。いいですか？")) return;
     cards.forEach(function(c){
       c.classList.remove("learned");
       var b = c.querySelector(".learn-btn");
