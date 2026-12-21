@@ -84,6 +84,77 @@ var LESSON7 = [
 ];
 
 // ================================================================
+//  Lesson 8 Inspiration from Nature（p.108 / p.109 / p.110 を1ページ20語ずつ）
+//  例文は教科書本文から。say＝音声で読む形、hl＝例文で色をつける部分
+// ================================================================
+var LESSON8_1 = [
+ {w:"I'd like to ～", say:"I'd like to", hl:"I'd like to", ipa:"/aɪd laɪk tə/", kana:"アイド ライク トゥ", m:"～したいと思います（I would like to の短い形。want to よりていねい）", ex:"Today I'd like to speak on the topic of \"learning from nature.\"", ja:"今日は「自然から学ぶ」というテーマでお話ししたいと思います"},
+ {w:"on the topic of ～", say:"on the topic of", hl:"on the topic of", ipa:"/ɑːn ðə ˈtɑːpɪk əv/", kana:"オン ザ タピック オヴ", m:"～というテーマで、～について", ex:"Today I'd like to speak on the topic of \"learning from nature.\"", ja:"今日は「自然から学ぶ」というテーマでお話ししたいと思います"},
+ {w:"learn from ～", say:"learn from", hl:"learning from", ipa:"/lɜːrn frəm/", kana:"ラーン フロム", m:"～から学ぶ", ex:"The topic of \"learning from nature.\"", ja:"「自然から学ぶ」というテーマ"},
+ {w:"nature", ipa:"/ˈneɪtʃər/", kana:"ネイチャー", m:"自然", ex:"Learning from nature.", ja:"自然から学ぶこと"},
+ {w:"hear O do", say:"hear you say", hl:"hear you say", ipa:"/hɪr/", kana:"ヒア", m:"Oが～するのが聞こえる", ex:"I can hear you say \"blue.\"", ja:"みなさんが「青」と言うのが聞こえます"},
+ {w:"look ～", say:"look", hl:"looks blue", ipa:"/lʊk/", kana:"ルック", m:"～に見える（look の後ろに形容詞）", ex:"It looks blue, but actually blue paint was not used at all on this car.", ja:"青く見えますが、実はこの車に青い塗料はまったく使われていません"},
+ {w:"actually", ipa:"/ˈæktʃuəli/", kana:"アクチュアリィ", m:"実は、実際は", ex:"It looks blue, but actually blue paint was not used at all on this car.", ja:"青く見えますが、実はこの車に青い塗料はまったく使われていません"},
+ {w:"not ～ at all", say:"not at all", hl:"not used at all", ipa:"/nɑːt ət ɔːl/", kana:"ナット アット オール", m:"まったく～ない", ex:"Blue paint was not used at all on this car.", ja:"この車に青い塗料はまったく使われていません"},
+ {w:"by ～ing", say:"by copying", hl:"by copying", ipa:"/baɪ/", kana:"バイ", m:"～することによって", ex:"The color was created by copying the wings of Morpho butterflies.", ja:"その色は、モルフォチョウの羽をまねることで生み出されました"},
+ {w:"copy", hl:"copying", ipa:"/ˈkɑːpi/", kana:"カピィ", m:"まねる、写す", ex:"The color was created by copying the wings of Morpho butterflies.", ja:"その色は、モルフォチョウの羽をまねることで生み出されました"},
+ {w:"wing", hl:"wings", ipa:"/wɪŋ/", kana:"ウィング", m:"羽、つばさ", ex:"Their wings shine like blue jewels.", ja:"その羽は青い宝石のように輝きます"},
+ {w:"Morpho butterfly", hl:"Morpho butterflies", ipa:"/ˈmɔːrfoʊ ˈbʌtərflaɪ/", kana:"モーフォウ バタフライ", m:"モルフォチョウ（中南米にすむ青いチョウ）", ex:"The wings of Morpho butterflies.", ja:"モルフォチョウの羽"},
+ {w:"inhabitant", hl:"inhabitants", ipa:"/ɪnˈhæbɪtənt/", kana:"インハビタント", m:"（ある場所に）すむもの、生息する動物", ex:"The butterflies are inhabitants of Central and South America.", ja:"そのチョウは中央アメリカと南アメリカにすんでいます"},
+ {w:"Central and South America", ipa:"/ˈsentrəl ənd saʊθ əˈmerɪkə/", kana:"セントラル アンド サウス アメリカ", m:"中央アメリカと南アメリカ（中南米）", ex:"The butterflies are inhabitants of Central and South America.", ja:"そのチョウは中央アメリカと南アメリカにすんでいます"},
+ {w:"shine like ～", say:"shine like", hl:"shine like", ipa:"/ʃaɪn laɪk/", kana:"シャイン ライク", m:"～のように輝く", ex:"Their wings shine like blue jewels.", ja:"その羽は青い宝石のように輝きます"},
+ {w:"jewel", hl:"jewels", ipa:"/ˈdʒuːəl/", kana:"ジューエル", m:"宝石", ex:"Their wings shine like blue jewels.", ja:"その羽は青い宝石のように輝きます"},
+ {w:"see O ～ing", say:"see them flying", hl:"see them flying", ipa:"/siː/", kana:"スィー", m:"Oが～しているのを見る", ex:"We can see them flying even from far away.", ja:"遠くからでも、それらが飛んでいるのが見えます"},
+ {w:"from far away", hl:"from far away", ipa:"/frəm fɑːr əˈweɪ/", kana:"フロム ファー アウェイ", m:"遠くから（even from far away＝遠くからでも）", ex:"We can see them flying even from far away.", ja:"遠くからでも、それらが飛んでいるのが見えます"},
+ {w:"an example of ～", say:"an example of", hl:"an example of", ipa:"/ən ɪɡˈzæmpl əv/", kana:"アン イグザンプル オヴ", m:"～の一例", ex:"This is an example of biomimicry.", ja:"これはバイオミミクリーの一例です"},
+ {w:"biomimicry", ipa:"/ˌbaɪoʊˈmɪmɪkri/", kana:"バイオウミミクリ", m:"生物模倣（バイオミミクリー）", ex:"This is an example of biomimicry.", ja:"これはバイオミミクリー（生物模倣）の一例です"}
+];
+var LESSON8_2 = [
+ {w:"mean", hl:"means", ipa:"/miːn/", kana:"ミーン", m:"意味する", ex:"\"Biomimicry\" means \"copying ideas from nature.\"", ja:"「バイオミミクリー」は「自然からアイデアをまねること」という意味です"},
+ {w:"copy ideas from ～", say:"copy ideas from", hl:"copying ideas from", ipa:"/ˈkɑːpi aɪˈdiːəz frəm/", kana:"カピィ アイディーアズ フロム", m:"～からアイデアをまねる", ex:"\"Biomimicry\" means \"copying ideas from nature.\"", ja:"「バイオミミクリー」は「自然からアイデアをまねること」という意味です"},
+ {w:"in fact", hl:"In fact", ipa:"/ɪn fækt/", kana:"イン ファクト", m:"実際に、実は", ex:"In fact, plants and animals have adjusted themselves to the environment.", ja:"実際、植物や動物は環境に適応してきました"},
+ {w:"adjust oneself to ～", say:"adjust oneself to", hl:"adjusted themselves to", ipa:"/əˈdʒʌst/", kana:"アジャスト", m:"～に適応する", ex:"In fact, plants and animals have adjusted themselves to the environment.", ja:"実際、植物や動物は環境に適応してきました"},
+ {w:"environment", ipa:"/ɪnˈvaɪrənmənt/", kana:"インヴァイロンメント", m:"環境", ex:"Plants and animals have adjusted themselves to the environment.", ja:"植物や動物は環境に適応してきました"},
+ {w:"human", hl:"humans", ipa:"/ˈhjuːmən/", kana:"ヒューマン", m:"人間", ex:"So, if humans study and learn from them, we can adopt a more eco-friendly lifestyle.", ja:"だから、人間が彼らを研究して学べば、より環境にやさしい生活様式を取り入れることができます"},
+ {w:"adopt", ipa:"/əˈdɑːpt/", kana:"アダプト", m:"取り入れる、採用する", ex:"We can adopt a more eco-friendly lifestyle.", ja:"私たちは、より環境にやさしい生活様式を取り入れることができます"},
+ {w:"eco-friendly", ipa:"/ˌiːkoʊˈfrendli/", kana:"エコウフレンドリィ", m:"環境にやさしい", ex:"We can adopt a more eco-friendly lifestyle.", ja:"私たちは、より環境にやさしい生活様式を取り入れることができます"},
+ {w:"lifestyle", ipa:"/ˈlaɪfstaɪl/", kana:"ライフスタイル", m:"生活様式、暮らし方", ex:"We can adopt a more eco-friendly lifestyle.", ja:"私たちは、より環境にやさしい生活様式を取り入れることができます"},
+ {w:"another example of ～", say:"another example of", hl:"another example of", ipa:"/əˈnʌðər ɪɡˈzæmpl əv/", kana:"アナザー イグザンプル オヴ", m:"～のもう1つの例", ex:"Let's look at another example of biomimicry that helps us in our daily lives.", ja:"私たちの日常生活に役立つ、バイオミミクリーのもう1つの例を見てみましょう"},
+ {w:"in our daily lives", hl:"in our daily lives", ipa:"/ɪn ˈaʊər ˈdeɪli laɪvz/", kana:"イン アウア デイリィ ライヴズ", m:"私たちの日常生活で（lives は life の複数形）", ex:"Let's look at another example of biomimicry that helps us in our daily lives.", ja:"私たちの日常生活に役立つ、バイオミミクリーのもう1つの例を見てみましょう"},
+ {w:"above", ipa:"/əˈbʌv/", kana:"アバヴ", m:"上の、上にある（名詞の後ろにおく）", ex:"Please look at the left slide above.", ja:"上の左のスライドを見てください"},
+ {w:"gecko", ipa:"/ˈɡekoʊ/", kana:"ゲコウ", m:"ヤモリ", ex:"It shows a gecko.", ja:"そこにはヤモリが映っています"},
+ {w:"might ～", say:"might", hl:"might see", ipa:"/maɪt/", kana:"マイト", m:"～するかもしれない", ex:"You might see these little creatures walking on house walls and ceilings.", ja:"この小さな生き物が家の壁や天井を歩いているのを見かけるかもしれません"},
+ {w:"creature", hl:"creatures", ipa:"/ˈkriːtʃər/", kana:"クリーチャー", m:"生き物", ex:"You might see these little creatures walking on house walls and ceilings.", ja:"この小さな生き物が家の壁や天井を歩いているのを見かけるかもしれません"},
+ {w:"ceiling", hl:"ceilings", ipa:"/ˈsiːlɪŋ/", kana:"スィーリング", m:"天井", ex:"Walking on house walls and ceilings.", ja:"家の壁や天井を歩いて"},
+ {w:"get an idea from ～", say:"get an idea from", hl:"got an idea from", ipa:"/ɡet ən aɪˈdiːə frəm/", kana:"ゲット アン アイディーア フロム", m:"～からアイデアを得る（got は get の過去形）", ex:"A Japanese company got an idea from the gecko's sole.", ja:"ある日本の会社が、ヤモリの足の裏からアイデアを得ました"},
+ {w:"sole", ipa:"/soʊl/", kana:"ソウル", m:"足の裏", ex:"A Japanese company got an idea from the gecko's sole.", ja:"ある日本の会社が、ヤモリの足の裏からアイデアを得ました"},
+ {w:"sticky", ipa:"/ˈstɪki/", kana:"スティキ", m:"ねばねばする、くっつきやすい", ex:"A new, strong, sticky tape.", ja:"新しくて強力な、くっつくテープ"},
+ {w:"sticky tape", ipa:"/ˈstɪki teɪp/", kana:"スティキ テイプ", m:"粘着テープ", ex:"A Japanese company created a new, strong, sticky tape.", ja:"ある日本の会社が、新しくて強力な粘着テープを作り出しました"}
+];
+var LESSON8_3 = [
+ {w:"Here's ～", say:"Here's", hl:"Here's", ipa:"/hɪrz/", kana:"ヒアズ", m:"ここに～があります、～を紹介します（Here is の短い形）", ex:"Here's another story associated with biomimicry.", ja:"バイオミミクリーに関連したお話を、もう1つ紹介します"},
+ {w:"associated with ～", say:"associated with", hl:"associated with", ipa:"/əˈsoʊʃieɪtɪd wɪð/", kana:"アソウシエイティッド ウィズ", m:"～に関連した（associate A with B＝AからBを連想する）", ex:"Here's another story associated with biomimicry.", ja:"バイオミミクリーに関連したお話を、もう1つ紹介します"},
+ {w:"traffic light", hl:"traffic lights", ipa:"/ˈtræfɪk laɪt/", kana:"トラフィック ライト", m:"信号機", ex:"In Aomori in winter, the LED traffic lights are often covered with snow.", ja:"冬の青森では、LEDの信号機がよく雪におおわれます"},
+ {w:"be covered with ～", say:"be covered with", hl:"covered with", ipa:"/ˈkʌvərd wɪð/", kana:"カヴァード ウィズ", m:"～でおおわれている", ex:"In Aomori in winter, the LED traffic lights are often covered with snow.", ja:"冬の青森では、LEDの信号機がよく雪におおわれます"},
+ {w:"properly", ipa:"/ˈprɑːpərli/", kana:"プラパリィ", m:"きちんと、正しく", ex:"People can't see them properly.", ja:"人々は信号をきちんと見ることができません"},
+ {w:"solve", ipa:"/sɑːlv/", kana:"ソルヴ", m:"解決する", ex:"To solve this problem, local high school students came up with an idea from lotus leaves.", ja:"この問題を解決するために、地元の高校生がハスの葉からアイデアを思いつきました"},
+ {w:"local", ipa:"/ˈloʊkl/", kana:"ロウカル", m:"地元の", ex:"Local high school students came up with an idea from lotus leaves.", ja:"地元の高校生がハスの葉からアイデアを思いつきました"},
+ {w:"come up with ～", say:"come up with", hl:"came up with", ipa:"/kʌm ʌp wɪð/", kana:"カム アップ ウィズ", m:"～を思いつく（came は come の過去形）", ex:"Local high school students came up with an idea from lotus leaves.", ja:"地元の高校生がハスの葉からアイデアを思いつきました"},
+ {w:"lotus leaves", hl:"Lotus leaves", ipa:"/ˈloʊtəs liːvz/", kana:"ロウタス リーヴズ", m:"ハスの葉（leaves は leaf の複数形）", ex:"Lotus leaves don't get very wet.", ja:"ハスの葉はあまりぬれません"},
+ {w:"get wet", hl:"get very wet", ipa:"/ɡet wet/", kana:"ゲット ウェット", m:"ぬれる", ex:"Lotus leaves don't get very wet.", ja:"ハスの葉はあまりぬれません"},
+ {w:"therefore", ipa:"/ˈðerfɔːr/", kana:"ゼアフォー", m:"それゆえに、だから", ex:"Therefore, the students thought this feature could prevent snow from piling up on LED traffic lights.", ja:"だから生徒たちは、この特徴でLEDの信号機に雪が積もるのを防げると考えました"},
+ {w:"feature", ipa:"/ˈfiːtʃər/", kana:"フィーチャー", m:"特徴", ex:"The students thought this feature could prevent snow from piling up.", ja:"生徒たちは、この特徴で雪が積もるのを防げると考えました"},
+ {w:"prevent O from ～ing", say:"prevent something from doing", hl:"prevent snow from piling up", ipa:"/prɪˈvent frəm/", kana:"プリヴェント フロム", m:"Oが～するのを防ぐ", ex:"This feature could prevent snow from piling up on LED traffic lights.", ja:"この特徴で、LEDの信号機に雪が積もるのを防げるかもしれません"},
+ {w:"pile up", hl:"piling up", ipa:"/paɪl ʌp/", kana:"パイル アップ", m:"積もる、積み重なる", ex:"Prevent snow from piling up on LED traffic lights.", ja:"LEDの信号機に雪が積もるのを防ぐ"},
+ {w:"even more ～", say:"even more", hl:"even more", ipa:"/ˈiːvn mɔːr/", kana:"イーヴン モア", m:"さらに多くの～", ex:"Nature has even more hints for improving our lives.", ja:"自然には、私たちの生活をよりよくするヒントがさらにたくさんあります"},
+ {w:"hint", hl:"hints", ipa:"/hɪnt/", kana:"ヒント", m:"ヒント、手がかり", ex:"Nature has even more hints for improving our lives.", ja:"自然には、私たちの生活をよりよくするヒントがさらにたくさんあります"},
+ {w:"improve", hl:"improving", ipa:"/ɪmˈpruːv/", kana:"インプルーヴ", m:"改善する、よりよくする", ex:"Nature has even more hints for improving our lives.", ja:"自然には、私たちの生活をよりよくするヒントがさらにたくさんあります"},
+ {w:"look carefully at ～", say:"look carefully at", hl:"look carefully at", ipa:"/lʊk ˈkerfəli ət/", kana:"ルック ケアフリィ アット", m:"～を注意深く見る", ex:"So, look carefully at the nature around you and you might find an idea!", ja:"だから、身のまわりの自然を注意深く見てみましょう。そうすれば、アイデアが見つかるかもしれません！"},
+ {w:"around ～", say:"around", hl:"around you", ipa:"/əˈraʊnd/", kana:"アラウンド", m:"～のまわりの、～のまわりに", ex:"Look carefully at the nature around you.", ja:"身のまわりの自然を注意深く見てみましょう"},
+ {w:"Thank you for ～ing", say:"Thank you for listening", hl:"Thank you for listening", ipa:"/θæŋk juː fər/", kana:"サンキュー フォー", m:"～してくれてありがとう（Thank you for listening.＝ご清聴ありがとうございました）", ex:"Thank you for listening.", ja:"ご清聴ありがとうございました"}
+];
+
+// ================================================================
 //  英検2級 2026年度第1回 一次試験 読解（大問2・3）の語句
 //  語句と意味はプリントの「語句（段落ごと）」の表から。例文はすべて自作（試験の本文はのせない）
 //  say＝音声で読む形（～ や A・B が入る語句だけ）、hl＝例文で色をつける部分
@@ -314,6 +385,24 @@ var LESSONS = [
    pages:"教科書 p.92–95",
    note:"※ 今回のカードは Part 1–2（p.94–95）の範囲です。shine / nighttime は p.93 の新出語です。",
    words:LESSON7},
+  {id:"L8-1", no:"8-1", color:"blue", group:"教科書",
+   title:"Inspiration from Nature",
+   ja:"自然からヒントを得る ― 青い車とモルフォチョウ（Part 1）",
+   pages:"教科書 p.108",
+   note:"※ p.108（Part 1）の語句です。例文は教科書の本文から。",
+   words:LESSON8_1},
+  {id:"L8-2", no:"8-2", color:"gold", group:"教科書",
+   title:"Inspiration from Nature",
+   ja:"自然からヒントを得る ― ヤモリの足の裏と粘着テープ（Part 2）",
+   pages:"教科書 p.109",
+   note:"※ p.109（Part 2）の語句です。例文は教科書の本文から。",
+   words:LESSON8_2},
+  {id:"L8-3", no:"8-3", color:"purple", group:"教科書",
+   title:"Inspiration from Nature",
+   ja:"自然からヒントを得る ― ハスの葉と雪の信号機（Part 3）",
+   pages:"教科書 p.110",
+   note:"※ p.110（Part 3）の語句です。例文は教科書の本文から。",
+   words:LESSON8_3},
 
   // ---- 英検（tag＝番号の上の小さい字、name＝ページでの呼び名、group＝トップの見出し、selfEx＝例文が自作） ----
   {id:"EK2026-1-2A", no:"2A", tag:"英検2級", name:"英検2級 大問2A", color:"blue", selfEx:true,
