@@ -9,10 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="tango.css" />
+<link rel="stylesheet" href="tango.css?v=2" />
 </head>
 <body data-page="index">
 <div class="wrap">
+
+  <div class="back-row" id="backRow" hidden>
+    <button class="back-link js-back" type="button">← 前に戻る</button>
+  </div>
 
   <header class="hero">
     <span class="hero-badge">英語 ・ 教科書と英検の英単語フラッシュカード</span>
@@ -31,5 +35,12 @@
 </div>
 <script src="words.js"></script>
 <script src="tango.js"></script>
+<script>
+/* 前に戻る：森のしおりなど、来たページへ戻る。直接開いたとき（戻る先がない）はボタンを出さない */
+if (history.length > 1) {
+  document.getElementById("backRow").hidden = false;
+  document.querySelector(".js-back").addEventListener("click", function(){ history.back(); });
+}
+</script>
 </body>
 </html>

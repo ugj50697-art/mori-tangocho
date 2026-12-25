@@ -9,12 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="tango.css" />
+<link rel="stylesheet" href="tango.css?v=2" />
 </head>
 <body data-page="lesson">
 <div class="wrap">
 
-  <a class="back-link" href="index.html">← 森の単語帳のトップへ</a>
+  <div class="back-row">
+    <button class="back-link js-back" type="button">← 前に戻る</button>
+    <a class="back-link" href="index.html">🏠 森の単語帳のトップへ</a>
+  </div>
 
   <header class="hero">
     <span class="hero-badge" id="heroBadge">森の単語帳</span>
@@ -62,10 +65,21 @@
 
   <footer>
     <p>何周もめくって、声に出して覚えよう！</p>
-    <p><a class="back-link" href="index.html">← 森の単語帳のトップへ</a></p>
+    <div class="back-row">
+      <button class="back-link js-back" type="button">← 前に戻る</button>
+      <a class="back-link" href="index.html">🏠 森の単語帳のトップへ</a>
+    </div>
   </footer>
 </div>
 <script src="words.js"></script>
 <script src="tango.js"></script>
+<script>
+/* 前に戻る：来たページへ戻る。履歴がない（QRなどで直接開いた）ときは単語帳のトップへ */
+document.querySelectorAll(".js-back").forEach(function(b){
+  b.addEventListener("click", function(){
+    if (history.length > 1) history.back(); else location.href = "index.html";
+  });
+});
+</script>
 </body>
 </html>

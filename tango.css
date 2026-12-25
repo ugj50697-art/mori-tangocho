@@ -53,6 +53,14 @@
     font-size:.88rem; font-weight:700; color:var(--green-dark); text-decoration:none;
   }
   .back-link:hover{text-decoration:underline;}
+  .back-row{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center;}
+  button.back-link{
+    background:none; border:2px solid var(--green-dark); border-radius:999px;
+    padding:4px 14px; min-height:36px;
+  }
+  button.back-link:hover{background:var(--green-soft); text-decoration:none;}
+  footer .back-row{justify-content:center;}
+  .back-row[hidden]{display:none;}
   .voice-info{margin-top:10px; font-size:.78rem; font-weight:700; color:var(--ink-soft);}
 
   /* ---------- Hero ---------- */
